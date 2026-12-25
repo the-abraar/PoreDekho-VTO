@@ -26,7 +26,7 @@ jobs:
       - name: Build _site from an allowlist
         run: |
           mkdir _site
-          cp index.html tryon.html placement.js sw.js privacy.html report.html admin.html _site/
+          cp index.html tryon.html placement.js sw.js privacy.html report.html report.js admin.html _site/
           cp -R vendor _site/
           for d in skus demo; do [ ! -d "$d" ] || cp -R "$d" _site/; done
           # fail closed if anything outside the allowlist slipped in
