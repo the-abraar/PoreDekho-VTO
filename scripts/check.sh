@@ -47,6 +47,7 @@ run "lint-innerhtml" scripts/lint-innerhtml.sh
 run "vendor-sha256" vendor
 run "sw-test" node scripts/test-sw.mjs
 run "placement-test" node scripts/test-placement.mjs
+run "report-test" node scripts/test-report.mjs
 run "stray-files" stray
 if [ $FAST -eq 0 ]; then
   run "claims-guard" claims

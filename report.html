@@ -16,19 +16,8 @@ small{color:#aaa}
 <table aria-live="polite"><thead><tr><th>Group</th><th>Delivered</th><th>Returned</th><th>Return rate</th></tr></thead><tbody id="out"></tbody></table>
 <p><small>A difference means little below about 100 finished orders per group, and only if both groups sell similar products (A/B test by SKU).</small></p>
 </main>
-<script>
-// shortcut: plain comma split, no quoted fields; use a CSV library if sellers paste exported sheets with commas in cells.
-function tally(text) {
-  const g = {tryon: {d: 0, r: 0}, other: {d: 0, r: 0}};
-  for (const line of text.split(/\r?\n/)) {
-    const [code = "", status = ""] = line.split(/[,\t]/).map(s => s.trim().toLowerCase());
-    const k = /^(delivered|returned|rto)$/.test(status) ? (status === "delivered" ? "d" : "r") : null;
-    if (k) g[code.startsWith("pd-") ? "tryon" : "other"][k]++;
-  }
-  return g;
-}
-const t = tally("code,status\nPD-AAAAA,delivered\nPD-BBBBB,returned\n17,RTO\n18,delivered\n19,pending");
-console.assert(t.tryon.d === 1 && t.tryon.r === 1 && t.other.d === 1 && t.other.r === 1, "tally self-check failed");
+<script type="module">
+import {tally} from "./report.js";
 
 const out = document.getElementById("out");
 function render() {
